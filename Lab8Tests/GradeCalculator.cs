@@ -1,4 +1,6 @@
 
+using System;
+
 namespace Lab8Tests;
 
 public static class GradeCalculator
@@ -6,10 +8,16 @@ public static class GradeCalculator
     public static int GetGrade(int score)
     {
         if (score < 0 || score > 100)
-            throw new ArgumentOutOfRangeException(nameof(score),
-                "Баллы должны быть от 0 до 100.");
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(score),
+                "Score must be between 0 and 100"
+            );
+        }
 
-        if (score < 50)
+        // Намеренная регрессионная ошибка:
+        // должно быть score < 50
+        if (score < 51)
             return 2;
 
         if (score < 70)
