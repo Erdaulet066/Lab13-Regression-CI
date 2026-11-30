@@ -1,13 +1,20 @@
 ﻿
-using NUnit.Framework;
 using System;
+using NUnit.Framework;
 
 namespace Lab8Tests;
 
 [TestFixture]
 public class GradeCalculatorTests
 {
-    // Проверка классов эквивалентности
+    // ==========================================
+    // SMOKE + REGRESSION
+    // Основные функциональные проверки
+    // ==========================================
+
+    [Test]
+    [Category("Smoke")]
+    [Category("Regression")]
     [TestCase(25, 2)]
     [TestCase(60, 3)]
     [TestCase(80, 4)]
@@ -15,10 +22,21 @@ public class GradeCalculatorTests
     public void EquivalenceClassTests(int score, int expected)
     {
         int actual = GradeCalculator.GetGrade(score);
-        Assert.That(actual, Is.EqualTo(expected));
+
+        Assert.That(
+            actual,
+            Is.EqualTo(expected),
+            $"Для {score} ожидалась оценка {expected}"
+        );
     }
 
+    // ==========================================
+    // REGRESSION
     // Проверка граничных значений
+    // ==========================================
+
+    [Test]
+    [Category("Regression")]
     [TestCase(0, 2)]
     [TestCase(1, 2)]
     [TestCase(48, 2)]
@@ -38,10 +56,21 @@ public class GradeCalculatorTests
     public void BoundaryValueTests(int score, int expected)
     {
         int actual = GradeCalculator.GetGrade(score);
-        Assert.That(actual, Is.EqualTo(expected));
+
+        Assert.That(
+            actual,
+            Is.EqualTo(expected),
+            $"Ошибка на границе: {score}"
+        );
     }
 
-    // Проверка недопустимых значений
+    // ==========================================
+    // REGRESSION
+    // Некорректные значения
+    // ==========================================
+
+    [Test]
+    [Category("Regression")]
     [TestCase(-1)]
     [TestCase(-10)]
     [TestCase(101)]
@@ -49,6 +78,7 @@ public class GradeCalculatorTests
     public void InvalidScoreTests(int score)
     {
         Assert.Throws<ArgumentOutOfRangeException>(
-            () => GradeCalculator.GetGrade(score));
+            () => GradeCalculator.GetGrade(score)
+        );
     }
 }
