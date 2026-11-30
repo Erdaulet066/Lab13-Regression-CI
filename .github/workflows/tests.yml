@@ -33,5 +33,20 @@ jobs:
       - name: Run Smoke tests
         run: dotnet test Lab8Tests/Lab8Tests.csproj --configuration Release --no-build --filter "TestCategory=Smoke"
 
-      - name: Run Regression tests
-        run: dotnet test Lab8Tests/Lab8Tests.csproj --configuration Release --no-build --filter "TestCategory=Regression"
+      - name: Run Regression tests with Coverage
+        run: |
+          dotnet test Lab8Tests/Lab8Tests.csproj \
+            --configuration Release \
+            --no-build \
+            --filter "TestCategory=Regression" \
+            --collect:"XPlat Code Coverage" \
+            --settings coverage.runsettings
+
+      - name: Upload Coverage Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lab13-Coverage-Report
+          path: Lab8Tests/TestResults/**/coverage.cobertura.xml
+          if-no-files-found: error
+          retention-days: 30
